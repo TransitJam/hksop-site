@@ -202,11 +202,29 @@ const subjectText = "[Traffic Complaint: Vehicle Obstruction] " + selectedViolat
             }
         }, 
         function(error) {
-            statusText.innerText = "Unable to retrieve your location. Error code: " + error.code;
-        }
-    );
-}
-
+                let msg = "Unable to get location: ";
+                switch (error.code) {
+                    case error.PERMISSION_DENIED:
+                        msg += "Permission denied. Check iPhone Settings > Privacy > Location Services > Safari Websites, or open directly in Safari/Chrome.";
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        msg += "GPS signal unavailable. Step away from tall buildings or covered walkways and try again.";
+                        break;
+                    case error.TIMEOUT:
+                        msg += "GPS lock timed out. Wait a few seconds in the open and tap the button again.";
+                        break;
+                    default:
+                        msg += "Unknown error. Try opening this link directly in Safari or Chrome.";
+                }
+                statusText.innerText = msg;
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 12000,
+                maximumAge: 10000
+            }
+        );
+    }
     </script>
 
 </body>
